@@ -35,7 +35,11 @@ def n_prop(sequences, prop, inverse=False):
         #print(seq)
         seq = seq.upper()
         seq_len = len(seq)
+        if seq_len == 0:
+            print(f"Warning: sequence {header} has an empty sequence!")
+            continue
         N_count = seq.count("N")
+        #print(f"{N_count} & {seq_len} & {header}")
         N_prop = N_count/seq_len
         prop = float(prop)
         if inverse:
@@ -45,7 +49,7 @@ def n_prop(sequences, prop, inverse=False):
             if N_prop < prop:
                 keepers.append(header)
 
-    print(keepers)
+    #print(keepers)
     return keepers
 
 def get_it_out(keepers, sequences_to_write, input_file, output=False):
